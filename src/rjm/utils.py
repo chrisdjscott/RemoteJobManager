@@ -5,7 +5,7 @@ import logging
 import shutil
 from datetime import datetime
 
-from fair_research_login import NativeClient, JSONTokenStorage
+from rjm.globus_login import NativeClient, JSONTokenStorage
 
 from rjm import config as config_helper
 

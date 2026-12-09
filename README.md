@@ -112,5 +112,5 @@ pytest
 ```
 
 Tests are unit-level with mocked Globus calls. CI runs the matrix on Ubuntu,
-macOS, and Windows (Python 3.10-3.12) and optionally a real integration test
+macOS, and Windows (Python 3.10-3.14) and optionally a real integration test
 against NeSI when secrets are configured.

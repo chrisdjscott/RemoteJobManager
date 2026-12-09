@@ -5,7 +5,7 @@ import logging
 
 from globus_compute_sdk import Client
 from globus_compute_sdk import Executor
-from globus_compute_sdk.sdk.login_manager.manager import LoginManager
+from globus_sdk.scopes import ComputeScopes
 from globus_compute_sdk.serialize import CombinedCode
 from retry.api import retry_call
 
@@ -121,7 +121,7 @@ class GlobusComputeSlurmRunner(RunnerBase):
 
         # setting up the Globus Compute client
         client = Client(
-            login_manager=self._login_manager,
+            authorizer=self._login_manager.get_compute_authorizer(),
             code_serialization_strategy=CombinedCode(),
         )
 
@@ -709,14 +709,13 @@ def _make_remote_directories(base_path, prefixes):
     return remote_dirs
 
 
-class CustomLoginManager(LoginManager):
+class CustomLoginManager:
     """
     Custom login manager that uses RJM token storage
 
     """
     def __init__(self):
         self._cli = None
-        self._logger = logging.getLogger(__name__ + ".CustomLoginManager")
 
     def set_cli(self, cli):
         """Set the native auth client"""
@@ -724,17 +723,13 @@ class CustomLoginManager(LoginManager):
 
     def get_scopes(self):
         """Return list of required scopes"""
-        scopes = [
-            s for _rs_name, rs_scopes in self.login_requirements for s in rs_scopes
-        ]
+        scopes = [str(ComputeScopes.all)]
 
         return scopes
 
-    def ensure_logged_in(self):
-        self._logger.warning("ensure_logged_in has not been implemented")
-
-    def logout(self):
-        self._logger.warning("logout has not been implemented")
+    def get_compute_authorizer(self):
+        """Return the authoriser for the Globus Compute service"""
+        return self._get_authorizer(ComputeScopes.resource_server)
 
     def _get_authorizer(self, resource_server):
         if self._cli is None:

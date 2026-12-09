@@ -28,7 +28,8 @@ State for each job is persisted in `remote_job.json` inside the local job direct
   - `remote_job.py`: `RemoteJob` orchestrates one job (upload, run, wait, download, state persistence).
   - `remote_job_batch.py`: `RemoteJobBatch` drives many `RemoteJob`s concurrently (shared runner/transferer, Globus auth done once).
   - `config.py`: ini-based config at `~/.rjm/rjm_config.ini`. `CONFIG_OPTIONS` defines the schema; each entry carries its `section`, `name`, `default`, and prompt metadata. `load_config` migrates legacy section names (`GLOBUS` → `GLOBUS_TRANSFER`, `FUNCX` → `GLOBUS_COMPUTE`, `SLURM` polling keys → `POLLING`) in-memory and warns the user to rerun `rjm_config`.
-  - `utils.py`: logging setup, Globus auth via `fair_research_login`, retry defaults, helpers. Tolerates `RemoteJobConfigError` from `load_config`. Token file lives at `~/.rjm/rjm_tokens.json`.
+  - `globus_login.py`: Globus Auth login and JSON token storage on top of `globus_sdk` (replaces `fair_research_login`; same token file format).
+  - `utils.py`: logging setup, Globus auth via `globus_login.py`, retry defaults, helpers. Tolerates `RemoteJobConfigError` from `load_config`. Token file lives at `~/.rjm/rjm_tokens.json`.
   - `auth.py`: `do_authentication()` used by `rjm_authenticate` and after `rjm_config`. Short-circuits without performing Globus auth when `[COMPONENTS]` selects the paramiko runner and transferer.
   - `errors.py`: custom exception types.
   - `runners/`
@@ -46,7 +47,7 @@ State for each job is persisted in `remote_job.json` inside the local job direct
 - `docs/`: Sphinx documentation (RST). User-facing docs live here, including `getting_started_nesi.rst` and `command_line_interface.rst`.
 - `examples/`: example local job directories used for manual and CI integration tests (see the `nonmem` example).
 - `extra/pyinstaller/`: PyInstaller spec for building Windows binaries used in releases.
-- `.github/workflows/build.yml`: matrix build/test on Ubuntu, macOS, Windows (Python 3.10-3.12), plus PyInstaller build and an optional "real" Globus integration test gated on repo secrets.
+- `.github/workflows/build.yml`: matrix build/test on Ubuntu, macOS, Windows (Python 3.10-3.14), plus PyInstaller build and an optional "real" Globus integration test gated on repo secrets.
 
 ## CLI entry points
 
@@ -76,7 +77,7 @@ Each CLI script takes `-f <localjobdirfile>` (a text file listing local job dire
   - `FILES` (`uploads_file`, `downloads_file`), `RETRY` (`override_defaults`, `tries`, `backoff`, `delay`, `max_delay`), `LOGGING` (per-logger overrides).
 - `POLLING:poll_interval` is clamped to a minimum (see `MIN_POLLING_INTERVAL` in `globus_compute_slurm_runner.py`).
 - `load_config` migrates legacy section names in-memory and logs a warning telling the user to rerun `rjm_config`. The shim only fires through `load_config`; callers building a `ConfigParser` directly must use the new names.
-- Tokens cached at `~/.rjm/rjm_tokens.json` via `fair_research_login.JSONTokenStorage` (Globus stack only).
+- Tokens cached at `~/.rjm/rjm_tokens.json` via `rjm.globus_login.JSONTokenStorage` (Globus stack only).
 
 When adding a new config option, append an entry to `CONFIG_OPTIONS` in `src/rjm/config.py` (with `section`, `name`, `default`, and prompt metadata) and document it in `docs/configuration.rst`. `do_configuration(config_options=CONFIG_OPTIONS)` is non-interactive; the CLI is expected to feed all values via `override`.
 
