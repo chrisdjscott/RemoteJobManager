@@ -19,9 +19,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "fair-research-login",
-    "globus-compute-sdk==3.7.0",
-    "globus-sdk",
+    "globus-compute-sdk==4.22.0",
+    "globus-sdk>=4.4,<5",
     "requests",
     "retry",
 ]

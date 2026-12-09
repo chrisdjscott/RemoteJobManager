@@ -103,7 +103,7 @@ class NeSISetup:
             transfer_client.operation_mkdir(GLOBUS_NESI_COLLECTION, path=tmp_path)
 
             # delete the tmp directory
-            delete_data = DeleteData(transfer_client, GLOBUS_NESI_COLLECTION, recursive=True, notify_on_succeeded=False)
+            delete_data = DeleteData(GLOBUS_NESI_COLLECTION, recursive=True, notify_on_succeeded=False)
             delete_data.add_item(tmp_path)
             transfer_client.submit_delete(delete_data)
 
@@ -138,13 +138,14 @@ class NeSISetup:
 
         # request globus scopes for creating collection and transfer client
         # TODO: there is an example on globus site which shows a different way
-        endpoint_scope = GCSClient.get_gcs_endpoint_scopes(GLOBUS_NESI_ENDPOINT).manage_collections
+        endpoint_scope = str(GCSClient.get_gcs_endpoint_scopes(GLOBUS_NESI_ENDPOINT).manage_collections)
+        transfer_scope = str(TransferScopes.all)
         collection_scope = GCSClient.get_gcs_collection_scopes(GLOBUS_NESI_COLLECTION).data_access
         create_collection_scope = f"{endpoint_scope}[*{collection_scope}]"
         logger.debug(f"Create collection scope: {create_collection_scope}")
-        logger.debug(f"Transfer scope: {TransferScopes.all}")
-        required_scopes = [create_collection_scope, TransferScopes.all]
-        authoriser_scopes = [endpoint_scope, TransferScopes.all]
+        logger.debug(f"Transfer scope: {transfer_scope}")
+        required_scopes = [create_collection_scope, transfer_scope]
+        authoriser_scopes = [endpoint_scope, transfer_scope]
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_token_file = os.path.join(tmpdir, "tokens.json")
 
@@ -161,7 +162,7 @@ class NeSISetup:
             print("This step may require another authentication with Globus depending on how recently you did it last")
             print("if so, a link might be opened in your browser automatically)...")
             try:
-                transfer_client = TransferClient(authorizer=authorisers[TransferScopes.all])
+                transfer_client = TransferClient(authorizer=authorisers[transfer_scope])
                 logger.debug(f"Attempting to list NeSI filesystem: {guest_collection_dir}")
                 response = transfer_client.operation_ls(GLOBUS_NESI_COLLECTION, path="/")
 
@@ -173,7 +174,7 @@ class NeSISetup:
                 # request the new scopes for the consent
                 consent_required_scopes = err.info.consent_required.required_scopes
                 logger.debug(f"Consent required scopes: {consent_required_scopes}")
-                authorisers = self._handle_globus_auth(tmp_token_file, consent_required_scopes, [TransferScopes.all], by_scopes=False)
+                authorisers = self._handle_globus_auth(tmp_token_file, consent_required_scopes, [transfer_scope], by_scopes=False)
                 transfer_client = TransferClient(authorizer=authorisers["transfer.api.globus.org"])
                 logger.debug(f"Attempting to list NeSI filesystem after consents: {guest_collection_dir}")
                 response = transfer_client.operation_ls(GLOBUS_NESI_COLLECTION, path="/")
