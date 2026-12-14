@@ -30,6 +30,9 @@ HTTPS_SCOPE = "https://auth.globus.org/scopes/{endpoint_id}/https"
 LOG_LEVEL_RJM = logging.INFO
 LOG_LEVEL_RETRY = logging.WARNING
 LOG_LEVEL_OTHER = logging.ERROR
+# pika (used by Globus Compute to receive results) logs dropped connections at
+# ERROR even though the SDK reconnects; real failures surface via the futures
+LOG_LEVEL_PIKA = logging.CRITICAL
 
 # defaults for retries
 DEFAULT_RETRY_TRIES = -1  # number of times to retry (-1 means no limit)
@@ -55,6 +58,7 @@ def setup_logging(log_name=None, log_file=None, log_level=None, cli_extra=False)
     logging.getLogger("rjm").setLevel(LOG_LEVEL_RJM)
     # we also want retries to be logged, which are done at level WARNING
     logging.getLogger("retry").setLevel(LOG_LEVEL_RETRY)
+    logging.getLogger("pika").setLevel(LOG_LEVEL_PIKA)
 
     # check if specific levels are set in log file
     if os.path.exists(config_helper.CONFIG_FILE_LOCATION):
@@ -81,6 +85,7 @@ def setup_logging(log_name=None, log_file=None, log_level=None, cli_extra=False)
                 logging.getLogger("globus").setLevel(level)
                 logging.getLogger("globus_compute_sdk").setLevel(level)
                 logging.getLogger("paramiko").setLevel(level)
+                logging.getLogger("pika").setLevel(level)
 
 
 def handle_globus_auth(scopes, token_file=TOKEN_FILE_LOCATION,
