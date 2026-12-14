@@ -1,0 +1,15 @@
+rjm.cli.tests.test\_rjm\_batch\_cancel
+======================================
+
+.. automodule:: rjm.cli.tests.test_rjm_batch_cancel
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configobj
+      test_batch_cancel_no_saved_project
+      test_batch_cancel_skips_job_without_state
+      test_batch_cancel_uses_saved_project
+   

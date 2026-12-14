@@ -9,6 +9,7 @@ rjm.utils
    .. autosummary::
    
       backup_file
+      get_all_globus_scopes
       get_retry_values_from_config
       handle_globus_auth
       pretty_size_from_bytes

@@ -4,6 +4,13 @@ rjm.remote\_job
 .. automodule:: rjm.remote_job
 
    
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_components
+      read_saved_project
+   
    .. rubric:: Classes
 
    .. autosummary::

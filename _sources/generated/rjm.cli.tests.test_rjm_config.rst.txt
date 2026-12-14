@@ -1,0 +1,22 @@
+rjm.cli.tests.test\_rjm\_config
+===============================
+
+.. automodule:: rjm.cli.tests.test_rjm_config
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configobj
+      test_add_project
+      test_add_project_already_configured
+      test_add_project_and_ssh_exclusive
+      test_add_project_invalid_code
+      test_add_project_paramiko
+      test_nesi_setup_writes_projects
+      test_parse_project_codes
+      test_parse_project_codes_invalid
+      test_prompt_project_codes_default
+      test_prompt_project_codes_retries_until_valid
+   

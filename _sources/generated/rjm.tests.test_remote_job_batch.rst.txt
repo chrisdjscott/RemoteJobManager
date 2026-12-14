@@ -13,5 +13,9 @@ rjm.tests.test\_remote\_job\_batch
       test_calc_wait_time
       test_categorise_jobs
       test_make_directories
+      test_setup_fallback_single_project
+      test_setup_force_ignores_saved_project
+      test_setup_mixed_projects_error
+      test_setup_uses_saved_project
       test_write_stderr
    

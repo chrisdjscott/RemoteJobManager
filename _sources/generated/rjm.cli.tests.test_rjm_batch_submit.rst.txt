@@ -1,0 +1,14 @@
+rjm.cli.tests.test\_rjm\_batch\_submit
+======================================
+
+.. automodule:: rjm.cli.tests.test_rjm_batch_submit
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configobj
+      test_batch_submit_default_project
+      test_batch_submit_passes_project
+   

@@ -11,6 +11,10 @@ rjm.tests.test\_remote\_job
       configobj
       rj
       test_load_state
+      test_load_state_project_mismatch
+      test_make_components_explicit_project
+      test_make_components_multiple_projects_require_selection
+      test_make_components_resolves_single_project
       test_run_start_restarts_fail
       test_run_start_restarts_succeed
       test_run_wait_restarts_fail

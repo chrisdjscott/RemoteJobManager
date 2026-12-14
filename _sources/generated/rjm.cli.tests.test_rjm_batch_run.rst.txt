@@ -1,0 +1,14 @@
+rjm.cli.tests.test\_rjm\_batch\_run
+===================================
+
+.. automodule:: rjm.cli.tests.test_rjm_batch_run
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configobj
+      test_batch_run_default_project
+      test_batch_run_passes_project
+   

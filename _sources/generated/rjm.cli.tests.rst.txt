@@ -10,4 +10,9 @@ rjm.cli.tests
    :toctree:
    :recursive:
 
+   test_rjm_batch_cancel
+   test_rjm_batch_run
+   test_rjm_batch_submit
    test_rjm_batch_wait
+   test_rjm_config
+   test_rjm_health_check

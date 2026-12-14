@@ -1,0 +1,13 @@
+rjm.setup.tests
+===============
+
+.. automodule:: rjm.setup.tests
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   test_nesi

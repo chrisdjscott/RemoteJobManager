@@ -1,0 +1,14 @@
+rjm.tests.test\_auth
+====================
+
+.. automodule:: rjm.tests.test_auth
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configobj
+      test_do_authentication_paramiko_skipped
+      test_do_authentication_requests_all_project_scopes
+   

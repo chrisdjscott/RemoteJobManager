@@ -11,3 +11,4 @@ rjm.setup
    :recursive:
 
    nesi
+   tests

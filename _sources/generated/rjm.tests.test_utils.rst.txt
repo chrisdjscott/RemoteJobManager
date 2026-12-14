@@ -9,5 +9,7 @@ rjm.tests.test\_utils
    .. autosummary::
    
       test_backup
+      test_get_all_globus_scopes
+      test_get_all_globus_scopes_paramiko
       test_get_retry_values_from_config
    

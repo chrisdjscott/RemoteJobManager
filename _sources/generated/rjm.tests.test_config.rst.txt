@@ -9,6 +9,20 @@ rjm.tests.test\_config
    .. autosummary::
    
       config_file
+      make_config
+      test_do_configuration_keeps_projects
+      test_do_configuration_replaces_projects
+      test_get_projects
+      test_get_projects_empty
       test_load_config
       test_load_config_exception
+      test_load_config_legacy
+      test_load_config_paramiko
+      test_load_or_make_config_keeps_legacy_values
+      test_load_or_make_config_missing
+      test_resolve_project_explicit
+      test_resolve_project_multiple_requires_selection
+      test_resolve_project_none_configured
+      test_resolve_project_single_default
+      test_resolve_project_unknown
    

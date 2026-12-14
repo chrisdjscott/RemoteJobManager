@@ -1,0 +1,15 @@
+rjm.setup.tests.test\_nesi
+==========================
+
+.. automodule:: rjm.setup.tests.test_nesi
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      globus_mocks
+      test_select_collection_dir_custom
+      test_select_collection_dir_invalid
+      test_setup_globus_transfer_multiple_projects
+   

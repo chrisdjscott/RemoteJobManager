@@ -8,6 +8,9 @@ rjm.cli.rjm\_config
 
    .. autosummary::
    
+      add_project
       make_parser
       nesi_setup
+      parse_project_codes
+      prompt_project_codes
    

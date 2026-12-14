@@ -10,6 +10,7 @@ rjm.tests
    :toctree:
    :recursive:
 
+   test_auth
    test_config
    test_remote_job
    test_remote_job_batch

@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>rjm.cli.rjm_config &#8212; RemoteJobManager 0.19.2.dev69+g26f99f1b4 documentation</title>
+    <title>rjm.cli.rjm_config &#8212; RemoteJobManager 0.19.2.dev76+g7a910c3ea documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
-    <script src="../_static/documentation_options.js?v=dd6b98fb"></script>
+    <script src="../_static/documentation_options.js?v=88015a3f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -36,19 +36,30 @@
   <section id="module-rjm.cli.rjm_config">
 <span id="rjm-cli-rjm-config"></span><h1>rjm.cli.rjm_config<a class="headerlink" href="#module-rjm.cli.rjm_config" title="Link to this heading">¶</a></h1>
 <p>This is an interactive script to set up Globus Transfer and Globus Compute on NeSI for use with RJM. It will create a new Globus guest collection
-(shared directory) on NeSI and will configure RJM to use the Globus Compute endpoint run by NeSI.
+(shared directory) on NeSI for each NeSI project and will configure RJM to use the Globus Compute endpoint run by NeSI.
 Finally, all configuration values will be written to the RJM config file on the local
 machine and the authentication steps will be run.</p>
-<p>While running this script, you will need to enter your NeSI username and your NeSI project code and
+<p>While running this script, you will need to enter your NeSI username and your NeSI project code(s) and
 will need to use a web browser to carry out NeSI and Globus authentication as required.</p>
+<p>With --add-project, a guest collection is created for one additional project and added to the
+existing configuration.</p>
 <p class="rubric">Functions</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_parser</span></code>()</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_project</span></code>(project)</p></td>
+<td><p>Create a guest collection for one more project and add it to the existing config</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_parser</span></code>()</p></td>
 <td><p>Return ArgumentParser</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">nesi_setup</span></code>()</p></td>
-<td><p>Upload files and start running for the given local directory</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">nesi_setup</span></code>([args])</p></td>
+<td><p>Interactively configure RJM for NeSI</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_project_codes</span></code>(text)</p></td>
+<td><p>Return the list of project codes in a comma separated string, without duplicates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">prompt_project_codes</span></code>()</p></td>
+<td><p>Ask the user for their NeSI project codes until a valid list is entered</p></td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +131,7 @@ will need to use a web browser to carry out NeSI and Globus authentication as re
       &#169;2023, The University of Auckland.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |
