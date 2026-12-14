@@ -8,8 +8,12 @@ rjm.tests.test\_utils
 
    .. autosummary::
    
+      restore_log_levels
       test_backup
       test_get_all_globus_scopes
       test_get_all_globus_scopes_paramiko
       test_get_retry_values_from_config
+      test_setup_logging_config_overrides_pika_level
+      test_setup_logging_logextra_sets_pika_level
+      test_setup_logging_quietens_pika
    
