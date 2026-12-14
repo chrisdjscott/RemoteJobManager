@@ -61,7 +61,7 @@ Defined in `pyproject.toml` under `[project.scripts]`:
 - `rjm_health_check`: basic round-trip check against the configured endpoints, run per project (or only `-p`) with a summary and non-zero exit on any failure. Branches on the runner type and uses raw SSH `test`/`rm`/`rmdir` when the paramiko runner is selected.
 - `rjm_restart`: rerun NeSI setup against an existing install.
 
-Each CLI script takes `-f <localjobdirfile>` (a text file listing local job directories, one per line), plus logging flags `-l`, `-ll`, `-le`. `--force` ignores prior state in `remote_job.json`. With `--logextra`, paramiko's logger level is raised alongside the Globus loggers.
+Each CLI script takes `-f <localjobdirfile>` (a text file listing local job directories, one per line), plus logging flags `-l`, `-ll`, `-le`. `--force` ignores prior state in `remote_job.json`. The `pika` logger (used by Globus Compute for results) is set to `CRITICAL` by default because it logs reconnects as errors. With `--logextra`, the paramiko and pika logger levels are set alongside the Globus loggers.
 
 ## Configuration
 

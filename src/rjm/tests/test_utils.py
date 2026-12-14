@@ -1,5 +1,6 @@
 
 import os
+import logging
 import filecmp
 import configparser
 
@@ -67,3 +68,41 @@ def test_get_all_globus_scopes_paramiko():
     config["COMPONENTS"] = {"runner": "paramiko_ssh_runner", "transferer": "paramiko_sftp_transferer"}
 
     assert utils.get_all_globus_scopes(config) == []
+
+
+@pytest.fixture
+def restore_log_levels():
+    names = ["rjm", "retry", "pika", "globus", "globus_compute_sdk", "paramiko"]
+    levels = {name: logging.getLogger(name).level for name in names}
+    yield
+    for name, level in levels.items():
+        logging.getLogger(name).setLevel(level)
+
+
+def test_setup_logging_quietens_pika(tmp_path, mocker, restore_log_levels):
+    mocker.patch("rjm.config.CONFIG_FILE_LOCATION", str(tmp_path / "missing.ini"))
+
+    utils.setup_logging(log_file=str(tmp_path / "rjm.log"))
+
+    assert logging.getLogger("pika").level == logging.CRITICAL
+
+
+def test_setup_logging_logextra_sets_pika_level(tmp_path, mocker, restore_log_levels):
+    mocker.patch("rjm.config.CONFIG_FILE_LOCATION", str(tmp_path / "missing.ini"))
+
+    utils.setup_logging(log_file=str(tmp_path / "rjm.log"), log_level="debug", cli_extra=True)
+
+    assert logging.getLogger("pika").level == logging.DEBUG
+
+
+def test_setup_logging_config_overrides_pika_level(tmp_path, mocker, restore_log_levels):
+    config_file = tmp_path / "rjm_config.ini"
+    config_file.write_text("[LOGGING]\npika = WARNING\n")
+    mocker.patch("rjm.config.CONFIG_FILE_LOCATION", str(config_file))
+    config = configparser.ConfigParser()
+    config.read(config_file)
+    mocker.patch("rjm.config.load_config", return_value=config)
+
+    utils.setup_logging(log_file=str(tmp_path / "rjm.log"))
+
+    assert logging.getLogger("pika").level == logging.WARNING
